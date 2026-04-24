@@ -1,0 +1,62 @@
+{
+  "name": "launch-agent",
+  "productName": "Launch Agent",
+  "version": "0.1.0",
+  "description": "Launch Agent — macOS real estate campaign generator",
+  "main": "main.js",
+  "private": true,
+  "author": {
+    "name": "Clarence Valley Realty"
+  },
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac dmg",
+    "dist:mac": "electron-builder --mac dmg --universal",
+    "pack": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.clarencevalleyrealty.launchagent",
+    "productName": "Launch Agent",
+    "asar": true,
+    "files": [
+      "main.js",
+      "index.html",
+      "*.jsx",
+      "vendor/**/*",
+      "!node_modules/**/*",
+      "!dist/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.business",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        }
+      ],
+      "icon": "build/icon.icns",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "identity": null
+    },
+    "dmg": {
+      "title": "Launch Agent",
+      "contents": [
+        { "x": 130, "y": 220, "type": "file" },
+        { "x": 410, "y": 220, "type": "link", "path": "/Applications" }
+      ],
+      "window": { "width": 540, "height": 380 }
+    }
+  },
+  "devDependencies": {
+    "@babel/standalone": "^7.29.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
