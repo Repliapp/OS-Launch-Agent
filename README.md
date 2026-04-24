@@ -2,6 +2,14 @@
 
 macOS desktop app — real estate campaign generator. React + Electron.
 
+## Download
+
+Pre-built installer (unsigned — right-click → Open on first launch to bypass Gatekeeper):
+
+- **[releases/Launch-Agent-0.1.0-x64.dmg](releases/Launch-Agent-0.1.0-x64.dmg)** — Intel Mac + Apple Silicon (via Rosetta 2)
+
+Double-click the DMG, drag **Launch Agent** to **Applications**, eject, launch from Launchpad.
+
 ## Run locally
 
 ```
